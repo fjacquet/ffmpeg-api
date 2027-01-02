@@ -20,14 +20,14 @@ for example to compress a Gemini TTS podcast small enough to attach to an email.
 
 Optional `?filename=name.m4a` sets `Content-Disposition` (path components are stripped), so the n8n HTTP Request node names the file.
 
-Errors: `413` body too large, `422` ffmpeg could not decode the input (body is logged server-side).
+Errors: `413` body too large, `422` ffmpeg could not encode the input (ffmpeg's message is logged server-side).
 Encoding is bounded to 2 minutes per request. Roughly 1.9 MB per 6 minutes of speech.
 
 ## Docker Compose
 
 ```yaml
   ffmpeg-api:
-    image: ghcr.io/fjacquet/ffmpeg-api:0.1
+    image: ghcr.io/fjacquet/ffmpeg-api:0.2
     restart: always
     mem_limit: 256m
     labels:
